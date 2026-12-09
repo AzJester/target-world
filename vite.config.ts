@@ -20,6 +20,8 @@ import {
   resolveVercelSkewDeploymentId,
 } from './shared/vercel-skew-protection';
 import { VARIANT_META, type VariantMeta } from './src/config/variant-meta';
+import { SITE_NAME, UPSTREAM_NAME } from './src/config/brand';
+import { detachPageFromHostedSite, isSelfHostBuild } from './shared/selfhost-page';
 import { CLIENT_COMPAT } from './src/bootstrap/client-compat';
 import {
   WEB_DASHBOARD_VARIANTS,
@@ -365,6 +367,24 @@ function htmlVariantPlugin(activeMeta: VariantMeta, activeVariant: string, isDes
       }
 
       return result;
+    },
+  };
+}
+
+// Self-hosted builds: every built page stands on its own origin
+// (shared/selfhost-page.ts). Runs in generateBundle AFTER
+// variantDashboardHtmlPlugin (both enforce: 'post', plugin-array order), which
+// derives its pages from the canonical link and structured data this removes.
+function selfHostPagePlugin(): Plugin {
+  return {
+    name: 'wm-selfhost-page',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const output of Object.values(bundle)) {
+        if (output.type !== 'asset' || !output.fileName.endsWith('.html') || typeof output.source !== 'string') continue;
+        output.source = detachPageFromHostedSite(output.source, { site: SITE_NAME, upstream: UPSTREAM_NAME });
+      }
     },
   };
 }
@@ -1223,6 +1243,7 @@ export default defineConfig(({ mode, command }) => {
       // which is always the 'full' build (variant selection is runtime by
       // hostname). Desktop and dedicated VITE_VARIANT builds skip it.
       !isDesktopBuild && activeVariant === 'full' && variantDashboardHtmlPlugin(),
+      ...(isSelfHostBuild(process.env) ? [selfHostPagePlugin()] : []),
       webMcpDevSecurityHeadersPlugin(),
       polymarketPlugin(),
       rssProxyPlugin(),

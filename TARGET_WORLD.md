@@ -12,6 +12,7 @@ The code is licensed AGPL-3.0-only, the same as upstream ([LICENSE](LICENSE)). T
 - **One container.** `docker build .` produces an image with the dashboard, the API, Redis, the relay and the data seeders together, for hosts that run one container per site.
 - **Its own name.** The site calls itself Target World and says it is based on World Monitor, as upstream's [trademark policy](TRADEMARK.md) asks of forks. Change `SITE_NAME` in [src/config/brand.ts](src/config/brand.ts) to rename it.
 - **No sales pages.** `/pro` redirects to the dashboard. Nothing can be bought from this instance.
+- **No contact with the hosted site.** Loading the dashboard makes a visitor's browser contact no `worldmonitor.app` host: the image is built without the Umami tracker, serves its own copy of the country boundary overrides, and its pages drop the preconnects, the canonical address and the structured data that belong to the hosted site ([shared/selfhost-page.ts](shared/selfhost-page.ts)). The basemap and the panels a visitor opens still load from their own providers, as [SELF_HOSTING.md](SELF_HOSTING.md#privacy-switches) lists.
 
 ## Run it
 
