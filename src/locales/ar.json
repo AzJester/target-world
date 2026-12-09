@@ -840,7 +840,7 @@
           "description": "يعمل Pro هنا بعد تسجيل الدخول من النافذة الرئيسية. لا توجد حاجة لمفتاح."
         }
       },
-      "shellTitle": "إعدادات مراقب العالم",
+      "shellTitle": "إعدادات Target World",
       "shellSearchPlaceholder": "ابحث في الإعدادات...",
       "shellCancel": "إلغاء",
       "shellSaveClose": "حفظ وإغلاق",

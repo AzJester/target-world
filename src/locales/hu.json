@@ -1,9 +1,9 @@
 {
   "shell": {
-    "documentTitle": "Világfigyelő — Valós idejű globális intelligencia irányítópult",
+    "documentTitle": "Target World — Valós idejű globális intelligencia irányítópult",
     "metaDescription": "Valós idejű globális hírszerzési platform. A WIRED-ben szerepelt. 2 millió+ felhasználó 190 országban. Konfliktusok, piacok, katonai ügyek, nyílt forrású hírszerzés egy helyen.",
     "offlineTitle": "Kapcsolat nélküli mód",
-    "offlineMessage": "A Világfigyelő valós idejű intelligencia adatokhoz internetkapcsolatra van szüksége.",
+    "offlineMessage": "A Target World valós idejű intelligencia adatokhoz internetkapcsolatra van szüksége.",
     "offlineRetry": "Újra"
   },
   "widgets": {

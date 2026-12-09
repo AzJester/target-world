@@ -80,7 +80,13 @@ test('Docker nginx injects LOCAL_API_TOKEN through a private transport header', 
   assert.match(nginx, /location \/api\/ \{/);
   assert.match(nginx, /proxy_pass http:\/\/127\.0\.0\.1:\$\{LOCAL_API_PORT\}/);
   assert.match(nginx, /proxy_set_header X-WorldMonitor-Local-Token "\$\{LOCAL_API_TOKEN\}"/);
-  assert.doesNotMatch(nginx, /proxy_set_header Authorization/);
+  // The only Authorization nginx sends upstream is the caller's own, minus the
+  // site sign-in (tests/docker-site-gate.test.mjs). Never the local token.
+  const authorizationHeaders = nginx.match(/proxy_set_header Authorization[^;]*;/g) ?? [];
+  assert.deepEqual(
+    [...new Set(authorizationHeaders)],
+    ['proxy_set_header Authorization $wm_upstream_authorization;'],
+  );
 });
 
 test('Docker nginx applies an inert response policy to the RSS proxy route', () => {

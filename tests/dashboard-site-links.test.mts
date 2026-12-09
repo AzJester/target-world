@@ -14,6 +14,7 @@ import {
   resolveDashboardSiteOrigin,
 } from '../src/config/dashboard-reference-links.ts';
 import { dashboardSiteLinksHtml } from '../src/utils/dashboard-site-links.ts';
+import { SITE_NAME } from '../src/config/brand.ts';
 
 const read = (rel: string) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
@@ -34,7 +35,7 @@ describe('dashboard site links (#10461)', () => {
     for (const { href } of DASHBOARD_EXTERNAL_SITE_LINKS) {
       assert.ok(html.includes(`href="${href}"`), `missing ${href}`);
     }
-    assert.match(html, /aria-label="World Monitor site"/);
+    assert.ok(html.includes(`aria-label="${SITE_NAME} site"`));
     assert.match(html, /class="dashboard-site-links-row"/);
   });
 

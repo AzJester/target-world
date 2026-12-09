@@ -825,7 +825,7 @@
         "status": "ステータス",
         "duration": "所要時間"
       },
-      "shellTitle": "ワールドモニター設定",
+      "shellTitle": "Target World 設定",
       "shellSearchPlaceholder": "設定を検索...",
       "shellCancel": "キャンセル",
       "shellSaveClose": "保存して閉じる",
@@ -4726,7 +4726,7 @@
     "imageryEvidenceHere": "この地点の衛星画像の証拠"
   },
   "shell": {
-    "documentTitle": "ワールドモニター — リアルタイム グローバルインテリジェンスダッシュボード",
+    "documentTitle": "Target World — リアルタイム グローバルインテリジェンスダッシュボード",
     "metaDescription": "リアルタイム世界情報プラットフォーム。WIREDで紹介。190カ国、200万人以上が利用。紛争、市場、軍事、オープンソース・インテリジェンスを一つのビューで。",
     "offlineTitle": "オフラインです",
     "offlineMessage": "Target Worldはリアルタイムインテリジェンスデータのためにインターネット接続が必要です。",
