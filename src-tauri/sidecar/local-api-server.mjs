@@ -3014,6 +3014,24 @@ async function dispatch(requestUrl, req, routes, context) {
     if (hdrs.get('Authorization') === `Bearer ${expectedToken}`) {
       hdrs.delete('Authorization');
     }
+    // Self-host plan: a docker install built with an operator plan has no
+    // accounts, so its own browser requests are served as the operator. The
+    // entrypoint generates SELFHOST_OPERATOR_KEY and lists it in
+    // WORLDMONITOR_VALID_KEYS; the browser never sees it. A request that
+    // brings its own key or bearer keeps it. An anonymous wms_ session in the
+    // header is not a key, so the operator key replaces it. When the site has
+    // a sign-in (SITE_PASSWORD), nginx marks requests that came without it as
+    // `anon`, and those stay anonymous.
+    const siteGate = hdrs.get('X-WorldMonitor-Gate');
+    hdrs.delete('X-WorldMonitor-Gate');
+    if (context.mode === 'docker' && siteGate !== 'anon' && !hdrs.has('Authorization')) {
+      const operatorKey = process.env.SELFHOST_OPERATOR_KEY;
+      const callerKey = hdrs.get('X-WorldMonitor-Key') || hdrs.get('X-Api-Key') || '';
+      if (operatorKey && (!callerKey || callerKey.startsWith('wms_'))) {
+        hdrs.delete('X-Api-Key');
+        hdrs.set('X-WorldMonitor-Key', operatorKey);
+      }
+    }
     const request = new Request(requestUrl.toString(), {
       method: req.method,
       headers: hdrs,

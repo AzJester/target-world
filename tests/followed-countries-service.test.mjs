@@ -457,6 +457,16 @@ describe('followed-countries service — anonymous never blocks on entitlement l
     assert.equal(res.ok, false);
     assert.equal(res.reason, 'FREE_CAP');
   });
+
+  it('anon visitor of a self-hosted build with a tier 1 operator plan is not capped', async () => {
+    setAnonymous();
+    _setDepsForTests({ getEntitlementState: () => ({ planKey: 'pro_business_annual' }), hasTier: (n) => n <= 1 });
+    assert.equal(serviceEntitlementState(), 'pro');
+    for (const code of ['US', 'FR', 'DE', 'JP']) {
+      assert.deepEqual(await addCountry(code), { ok: true }, code);
+    }
+    assert.equal(getFollowed().length, 4);
+  });
 });
 
 describe('followed-countries service — feature flag', () => {

@@ -14,7 +14,7 @@
  * import graph, or requiring installed packages. This keeps the generator
  * usable in dependency-free CI and container build stages.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { basename, dirname, join } from 'node:path';
 import { buildSourceAttributionStats } from './source-attribution.mjs';
@@ -1084,7 +1084,10 @@ function computeStats({ sourceAttribution: suppliedAttribution } = {}) {
   const locales = localeCodes.length;
 
   // ---- CI workflows (.github/workflows/*.yml) ----
-  const workflows = filesIn('.github/workflows').filter((f) => f.endsWith('.yml') || f.endsWith('.yaml')).sort();
+  // A fork may carry no CI of its own, and git keeps no empty directory, so a
+  // missing folder counts as no workflows instead of failing every build.
+  const workflows = (existsSync(join(rootOf(), '.github/workflows')) ? filesIn('.github/workflows') : [])
+    .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml')).sort();
 
   // ---- Freshness-tracked sources (src/services/data-freshness.ts) ----
   const dfs = read('src/services/data-freshness.ts');

@@ -18,6 +18,7 @@ import { getCurrentClerkUser } from './clerk';
 import { hasAccountEmbedAccess } from '../../shared/embed-access';
 import { hasTabFocus } from '../../shared/tab-focus-access';
 import { hasTravelRiskAssessment } from '../../shared/travel-risk-access';
+import { SELF_HOST_PLAN } from './selfhost-plan';
 
 export interface EntitlementState {
   planKey: string;
@@ -116,16 +117,18 @@ export type EntitlementVerificationStatus =
   | 'ready'
   | 'unavailable';
 
-// Module-level state
-let currentState: EntitlementState | null = null;
+// Module-level state. A self-hosted build with an operator plan starts from
+// that plan and never leaves it: there is no account to verify or sign out.
+let currentState: EntitlementState | null = SELF_HOST_PLAN;
 const listeners = new Set<(state: EntitlementState | null) => void>();
-let verificationStatus: EntitlementVerificationStatus = 'idle';
+let verificationStatus: EntitlementVerificationStatus = SELF_HOST_PLAN ? 'ready' : 'idle';
 const verificationListeners = new Set<(status: EntitlementVerificationStatus) => void>();
 let initialized = false;
 let unsubscribeFn: (() => void) | null = null;
 let subscriptionGeneration = 0;
 
 function setEntitlementVerificationStatus(status: EntitlementVerificationStatus): void {
+  if (SELF_HOST_PLAN) return;
   if (verificationStatus === status) return;
   verificationStatus = status;
   for (const cb of verificationListeners) {
@@ -184,7 +187,7 @@ export async function initEntitlementSubscription(
     generation === subscriptionGeneration
     && isCurrent() && (_userId === undefined || getCurrentClerkUser()?.id === _userId)
   );
-  if (initialized || !isExpectedAccount()) return;
+  if (SELF_HOST_PLAN || initialized || !isExpectedAccount()) return;
   if (currentState === null) beginEntitlementVerification();
 
   try {
@@ -285,8 +288,8 @@ export function destroyEntitlementSubscription(): void {
  * account's premium snapshot until the next real Convex update.
  */
 export function resetEntitlementState(): void {
-  currentState = null;
-  notifyListeners(null);
+  currentState = SELF_HOST_PLAN;
+  notifyListeners(currentState);
 }
 
 /**

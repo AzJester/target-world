@@ -21,12 +21,16 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      # The Dockerfile's last stage is the single-container image; compose
+      # runs Redis and the relay as services of their own.
+      target: final
       # Build-time privacy switches; they apply only with --build (SELF_HOSTING.md).
       args:
         VITE_ANALYTICS_ENABLED: "${VITE_ANALYTICS_ENABLED:-true}"
         VITE_LIVE_MEDIA_PANELS_ENABLED: "${VITE_LIVE_MEDIA_PANELS_ENABLED:-true}"
         VITE_COUNTRY_OVERRIDES_URL: "${VITE_COUNTRY_OVERRIDES_URL:-}"
         VITE_PMTILES_URL: "${VITE_PMTILES_URL:-}"
+        VITE_SELFHOST_PLAN: "${VITE_SELFHOST_PLAN-pro_business_annual}"
     image: ghcr.io/koala73/worldmonitor-selfhosted:${WM_IMAGE_TAG:-main}
     container_name: worldmonitor
     ports:

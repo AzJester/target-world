@@ -60,6 +60,7 @@ import { mountInstallEntry } from '@/services/pwa-install';
 import { renderNotificationsSettings } from '@/services/notifications-settings';
 import { getAuthState, subscribeAuthState } from '@/services/auth-state';
 import { isClerkAuthEnabled, signOut } from '@/services/clerk';
+import { isSelfHostPlanActive } from '@/services/selfhost-plan';
 import { requestOwnAccountDeletion } from '@/services/account-deletion';
 import { downloadOwnAccountExport } from '@/services/account-export';
 import { track, trackAgentConnect, trackApiAction } from '@/services/analytics';
@@ -1212,6 +1213,7 @@ export class UnifiedSettings {
     return {
       signedIn: user !== null,
       canSignIn: isClerkAuthEnabled(),
+      selfHostPlan: isSelfHostPlanActive(),
       isDesktopApp: this.config.isDesktopApp,
       embedAccess: hasEmbedAccessForAccount(user?.role),
       account: user ? { plan: this.accountPlanLabel(), email: user.email } : null,

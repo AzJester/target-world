@@ -1,5 +1,6 @@
 import { getAuthState, type AuthSession } from '@/services/auth-state';
 import { onEntitlementChange } from '@/services/entitlements';
+import { isSelfHostPlanActive } from '@/services/selfhost-plan';
 import { trackSoftWallSignup } from '@/services/analytics';
 import type { FollowMutationResult } from '@/services/followed-countries';
 import {
@@ -180,6 +181,8 @@ export class SoftWallController {
 
   public maybeShowWorkspaceSavePill(kind: 'toggle' | 'mission-preset'): void {
     if (this.deps.isDestroyed() || this.deps.isDesktopApp) return;
+    // A fixed-plan build has no accounts to save the workspace to.
+    if (isSelfHostPlanActive()) return;
     const auth = this.getAuth();
     if (auth.isPending || auth.user) return;
     if (isWorkspaceSavePillPresent(document)) return;

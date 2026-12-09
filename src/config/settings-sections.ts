@@ -13,6 +13,8 @@ export interface SettingsFacts {
   readonly signedIn: boolean;
   /** isClerkAuthEnabled(). A build without a Clerk key offers no sign-in row. */
   readonly canSignIn: boolean;
+  /** isSelfHostPlanActive(). The build serves every visitor as one fixed plan. */
+  readonly selfHostPlan?: boolean;
   readonly isDesktopApp: boolean;
   /** hasEmbedAccessForAccount(role). */
   readonly embedAccess: boolean;
@@ -53,6 +55,14 @@ interface GroupDef {
   readonly sections: readonly SectionDef[];
 }
 
+/**
+ * The page works only for an account. A fixed-plan build without a Clerk key
+ * can never have one, so there the page could show nothing but a dead sign-in
+ * prompt. Other builds keep the page: a self-hosted install without a plan
+ * uses API keys for its desktop key.
+ */
+const accountReachable = (f: SettingsFacts): boolean => f.signedIn || f.canSignIn || !f.selfHostPlan;
+
 const THEME_SUMMARY_KEY = {
   auto: 'settings.summary.themeAuto',
   dark: 'preferences.themeDark',
@@ -85,7 +95,7 @@ export const SETTINGS_GROUPS = [
       {
         id: 'notifications', labelKey: 'header.tabNotifications', descKey: 'settings.descriptions.notifications', owner: 'shell',
         keywordsKey: 'settings.keywords.notifications',
-        available: (f) => !f.isDesktopApp,
+        available: (f) => !f.isDesktopApp && accountReachable(f),
       },
     ],
   },
@@ -114,15 +124,17 @@ export const SETTINGS_GROUPS = [
     id: 'developer', labelKey: 'settings.groups.developer', sections: [
       {
         id: 'api-keys', labelKey: 'settings.sections.apiKeys', descKey: 'settings.descriptions.apiKeys', owner: 'shell', badge: 'pro',
+        available: accountReachable,
         keywordsKey: 'settings.keywords.apiKeys',
       },
       {
         id: 'embeds', labelKey: 'settings.sections.embeds', descKey: 'settings.descriptions.embeds', owner: 'shell', badge: 'pro',
-        available: (f) => f.embedAccess,
+        available: (f) => f.embedAccess && accountReachable(f),
         keywordsKey: 'settings.keywords.embeds',
       },
       {
         id: 'mcp-clients', labelKey: 'settings.sections.aiAgents', descKey: 'settings.descriptions.aiAgents', owner: 'shell',
+        available: accountReachable,
         keywordsKey: 'settings.keywords.aiAgents',
       },
     ],

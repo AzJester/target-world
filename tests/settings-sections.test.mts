@@ -100,6 +100,20 @@ describe('settings sections registry', () => {
     assert.equal(keyless[0], 'panels');
   });
 
+  it('hides account-only pages in a fixed-plan build that cannot sign in', () => {
+    // An entitled visitor of a fixed-plan build still has no account, so
+    // these pages could render nothing but a dead sign-in prompt.
+    const fixedPlan = { ...signedOut, canSignIn: false, embedAccess: true, selfHostPlan: true };
+    const accountOnly: SettingsSectionId[] = ['notifications', 'api-keys', 'embeds', 'mcp-clients'];
+    for (const id of accountOnly) {
+      assert.equal(isAvailable(id, fixedPlan), false, id);
+      assert.equal(isAvailable(id, { ...fixedPlan, canSignIn: true }), true, id);
+      // A self-hosted install without a plan keeps them: API keys holds its desktop key.
+      assert.equal(isAvailable(id, { ...fixedPlan, selfHostPlan: false }), true, id);
+    }
+    assert.equal(isAvailable('panels', fixedPlan), true);
+  });
+
   it('hides unavailable sections from the home list and keeps registry order', () => {
     const desktopNoEmbeds = rowIds(facts({ isDesktopApp: true, embedAccess: false }));
     assert.ok(!desktopNoEmbeds.includes('notifications'));

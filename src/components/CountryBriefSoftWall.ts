@@ -1,5 +1,6 @@
 import { subscribeAuthState, type AuthSession } from '@/services/auth-state';
 import { isDesktopRuntime } from '@/services/desktop-runtime';
+import { isSelfHostPlanActive } from '@/services/selfhost-plan';
 import {
   trackSoftWallCta,
   trackSoftWallDismissed,
@@ -70,7 +71,8 @@ export function createCountryBriefSoftWall(
 
   const render = (auth: AuthSession): void => {
     if (destroyed) return;
-    if (auth.isPending || auth.user) {
+    // A fixed-plan build has no accounts: nothing to prompt for.
+    if (auth.isPending || auth.user || isSelfHostPlanActive()) {
       host.replaceChildren();
       return;
     }

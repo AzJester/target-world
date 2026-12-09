@@ -5,7 +5,18 @@
 #   builder       — installs deps, compiles TS handlers, builds Vite frontend
 #   runtime-deps  — installs only packages needed by unbundled raw JS handlers
 #   final         — nginx (static) + node (API) under supervisord
+#   single-deps   — packages of the relay, the seeders and the Redis REST proxy
+#   single        — everything in one container: `final` plus Redis, its REST
+#                   proxy, the relay and a seed loop (docker/single/)
+#
+# A plain `docker build .` produces `single`, the image for hosts that run one
+# container per site. docker-compose.yml builds `final` and runs the other
+# services as containers of their own.
 # =============================================================================
+
+# Plan every visitor of this build is served as (src/services/selfhost-plan.ts).
+# A key of convex/config/productCatalog.ts; empty builds the stock free tier.
+ARG VITE_SELFHOST_PLAN=pro_business_annual
 
 # ── Stage 1: Builder ─────────────────────────────────────────────────────────
 # Runs on the build host's own architecture: everything it hands to later stages
@@ -68,6 +79,7 @@ ARG VITE_ANALYTICS_ENABLED=true
 ARG VITE_LIVE_MEDIA_PANELS_ENABLED=true
 ARG VITE_COUNTRY_OVERRIDES_URL
 ARG VITE_PMTILES_URL
+ARG VITE_SELFHOST_PLAN
 RUN npm run build:pro
 
 # Build the Vite frontend (outputs to dist/)
@@ -113,6 +125,9 @@ RUN apk add --no-cache nginx supervisor gettext && \
 
 WORKDIR /app
 ENV LOCAL_API_RESOURCE_DIR=/app
+# The entrypoint gives the sidecar an operator key when the build has a plan.
+ARG VITE_SELFHOST_PLAN
+ENV SELFHOST_PLAN=$VITE_SELFHOST_PLAN
 
 # The COPYs below run from least to most often changed, so a source edit
 # rebuilds only the last few layers.
@@ -128,6 +143,7 @@ COPY docker/nginx.conf /etc/nginx/nginx.conf.template
 COPY docker/supervisord.conf /etc/supervisor/conf.d/worldmonitor.conf
 COPY --chown=appuser:appgroup --chmod=755 docker/entrypoint.sh /app/entrypoint.sh
 COPY --chown=appuser:appgroup docker/render-nginx-realip.mjs /app/render-nginx-realip.mjs
+COPY --chown=appuser:appgroup docker/render-nginx-gate.mjs /app/render-nginx-gate.mjs
 COPY --chown=appuser:appgroup docker/validate-session-secret.mjs /app/validate-session-secret.mjs
 
 # API server
@@ -161,3 +177,62 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD wget -qO- http://127.0.0.1:8080/api/sidecar-health >/dev/null 2>&1 || exit 1
 
 CMD ["/app/entrypoint.sh"]
+
+# ── Stage 4: Packages of the single-container extras ────────────────────────
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS single-deps
+
+ENV npm_config_install_links=true
+
+# The relay and the seeders share scripts/package.json (as in Dockerfile.relay).
+WORKDIR /opt/wm
+COPY scripts/package.json scripts/package-lock.json ./scripts/
+COPY scripts/vendor/deepmerge/ ./scripts/vendor/deepmerge/
+RUN npm ci --prefix scripts --omit=dev --omit=optional --ignore-scripts
+
+# The Redis REST proxy (as in docker/Dockerfile.redis-rest).
+WORKDIR /opt/redis-rest
+COPY docker/redis-rest/package.json docker/redis-rest/package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
+
+# ── Stage 5: Single container ───────────────────────────────────────────────
+# `final` plus the services docker-compose.yml runs beside it. Runs as uid 1000
+# (`node`), the user some single-container hosts force on every image.
+FROM final AS single
+
+USER root
+RUN apk add --no-cache redis && \
+    mkdir -p /data /opt/wm /opt/redis-rest && \
+    chown -R node:node /data /tmp/nginx-client-body /tmp/nginx-proxy /tmp/nginx-fastcgi \
+             /tmp/nginx-uwsgi /tmp/nginx-scgi /var/log/supervisor /var/lib/nginx /var/log/nginx
+
+COPY docker/single/supervisord.conf /etc/supervisor/conf.d/worldmonitor-single.conf
+COPY --chmod=755 docker/single/entrypoint.sh /app/entrypoint-single.sh
+
+# Redis REST proxy
+COPY --from=single-deps /opt/redis-rest/node_modules /opt/redis-rest/node_modules
+COPY docker/redis-rest/package.json docker/redis-rest-proxy.mjs /opt/redis-rest/
+
+# The relay and the seeders run from a source tree laid out like a checkout,
+# which is where upstream runs the seeders (scripts/run-seeders.sh on the host).
+COPY --from=single-deps /opt/wm/scripts/node_modules /opt/wm/scripts/node_modules
+COPY --from=builder /app/package.json /opt/wm/package.json
+COPY --from=builder /app/shared /opt/wm/shared
+COPY --from=builder /app/data /opt/wm/data
+COPY --from=builder /app/server /opt/wm/server
+COPY --from=builder /app/api /opt/wm/api
+COPY --from=builder /app/src /opt/wm/src
+# Owned by the runtime user: seed-military-bases.mjs caches a download in scripts/data/.
+COPY --from=builder --chown=node:node /app/scripts /opt/wm/scripts
+COPY docker/single/seed-loop.sh /opt/wm/docker/single/seed-loop.sh
+
+USER node
+
+# Redis keeps its data in /data. Mount a volume there to keep seeded data across
+# restarts. (No VOLUME instruction: some hosts refuse images that declare one.)
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:8080/api/sidecar-health >/dev/null 2>&1 || exit 1
+
+CMD ["/app/entrypoint-single.sh"]

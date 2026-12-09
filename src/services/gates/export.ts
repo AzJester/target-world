@@ -20,6 +20,7 @@ import { deriveBillingUxState } from '../billing-state';
 import { getEntitlementState } from '../entitlements';
 import { PanelGateReason } from '../panel-gating';
 import { getSecretState } from '../runtime-config';
+import { isSelfHostPlanActive } from '../selfhost-plan';
 import {
   isExportGateActive,
   resolveAvailableExportFormats,
@@ -57,11 +58,15 @@ export function exportLockToGateReason(reason: ExportGateLockReason): PanelGateR
  */
 function readExportGateInputs(authState: AuthSession): ExportGateInputs {
   const entitlement = getEntitlementState();
+  // A self-host plan stands in for the account: the instance has no sign-in,
+  // and its plan snapshot is already loaded, so the resolver reads the plan's
+  // own export formats and dashboard allowance.
+  const selfHostPlan = isSelfHostPlanActive();
   return {
     gateActive: isExportGateActive(),
     desktopKeyPresent: getSecretState('WORLDMONITOR_API_KEY').present,
-    authPending: authState.isPending,
-    signedIn: Boolean(authState.user),
+    authPending: !selfHostPlan && authState.isPending,
+    signedIn: selfHostPlan || Boolean(authState.user),
     features: entitlement
       ? {
           tier: entitlement.features.tier,

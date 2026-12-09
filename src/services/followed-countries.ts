@@ -552,7 +552,8 @@ function dispatchCapDrop(kept: number, dropped: number): void {
  *
  *  - Anonymous (no Clerk user) → `'free'` (NEVER `'loading'`; otherwise
  *    anon users would be permanently blocked because
- *    `getEntitlementState()` returns null without a Clerk session).
+ *    `getEntitlementState()` returns null without a Clerk session), or
+ *    `'pro'` on a self-hosted build whose operator plan is tier ≥ 1.
  *  - Signed-in, entitlement snapshot not yet arrived → `'loading'`.
  *  - Signed-in, snapshot arrived, tier ≥ 1 → `'pro'`.
  *  - Otherwise → `'free'`.
@@ -562,8 +563,10 @@ function dispatchCapDrop(kept: number, dropped: number): void {
  */
 export function serviceEntitlementState(): ServiceEntitlementState {
   const user = _clerkUserGetter();
-  if (!user) return 'free';
   const ent = _entitlementStateGetter();
+  // Without an account the only snapshot there can be is a self-host plan
+  // (sign-out clears every other one), so its tier is the answer.
+  if (!user) return ent !== null && _hasTierFn(1) ? 'pro' : 'free';
   if (ent === null) return 'loading';
   return _hasTierFn(1) ? 'pro' : 'free';
 }

@@ -15,6 +15,7 @@ import {
 } from '@/services/checkout-banner-state';
 import { getCurrentClerkUser, isClerkAuthEnabled } from '@/services/clerk';
 import { getSecretState } from '@/services/runtime-config';
+import { isSelfHostPlanActive } from '@/services/selfhost-plan';
 import { isProWidgetEnabled, isWidgetFeatureEnabled } from '@/services/widget-store';
 import {
   applyProBannerEntitlementHint,
@@ -252,6 +253,7 @@ function writePremiumHint(premium: boolean): void {
 
 function hasLocalUnlockPremium(): boolean {
   return (
+    isSelfHostPlanActive() ||
     getSecretState('WORLDMONITOR_API_KEY').present ||
     isProWidgetEnabled() ||
     isWidgetFeatureEnabled()
@@ -356,7 +358,8 @@ export function showProBanner(container: HTMLElement): void {
   } = resolveEffectiveBannerPremium();
   // Persist only account-backed premium. Local unlock keys suppress the
   // banner this session via `premium` without poisoning pre-paint for free web.
-  if (accountBacked) {
+  // A self-host plan is fixed at build time, so its hint can never go stale.
+  if (accountBacked || isSelfHostPlanActive()) {
     writePremiumHint(true);
   } else if (!auth.isPending && !premium && !checkoutActivationActive) {
     // Settled free (incl. sign-out): drop a stale pro hint immediately so
@@ -500,7 +503,7 @@ function syncProBanner(): void {
     acceptedEntitlementLoaded,
   } = resolveEffectiveBannerPremium();
   if (premium) {
-    if (accountBacked) writePremiumHint(true);
+    if (accountBacked || isSelfHostPlanActive()) writePremiumHint(true);
     if (!bannerEl) {
       setReservation(false);
       return;
