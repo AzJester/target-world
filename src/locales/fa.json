@@ -1,9 +1,9 @@
 {
   "shell": {
-    "documentTitle": "World Monitor — داشبورد اطلاعات جهانی لحظه‌ای",
+    "documentTitle": "Target World — داشبورد اطلاعات جهانی لحظه‌ای",
     "metaDescription": "پلتفرم اطلاعات جهانی در زمان واقعی. منتشر شده در WIRED. استفاده شده توسط بیش از 2 میلیون نفر در 190 کشور. درگیری‌ها، بازارها، نیروی نظامی و اطلاعات متن‌باز در یک نمای.",
     "offlineTitle": "شما آفلاین هستید",
-    "offlineMessage": "World Monitor برای داده‌های اطلاعاتی لحظه‌ای به اتصال اینترنت نیاز دارد.",
+    "offlineMessage": "Target World برای داده‌های اطلاعاتی لحظه‌ای به اتصال اینترنت نیاز دارد.",
     "offlineRetry": "تلاش مجدد"
   },
   "widgets": {
@@ -862,7 +862,7 @@
       "getPro": "دریافت World Monitor Pro"
     },
     "settingsWindow": {
-      "shellTitle": "تنظیمات World Monitor",
+      "shellTitle": "تنظیمات Target World",
       "shellSearchPlaceholder": "جست‌وجوی تنظیمات...",
       "shellCancel": "لغو",
       "shellSaveClose": "ذخیره و بستن",
@@ -5302,9 +5302,9 @@
     "title": "نصب برنامه",
     "share": "در Safari روی اشتراک‌گذاری (مربع با پیکان رو به بالا) بزنید. شاید لازم باشد ابتدا منوی بیشتر را باز کنید.",
     "add": "افزودن به صفحه اصلی را انتخاب کنید.",
-    "confirm": "روی افزودن بزنید، سپس World Monitor را از صفحه اصلی باز کنید.",
+    "confirm": "روی افزودن بزنید، سپس Target World را از صفحه اصلی باز کنید.",
     "close": "بستن",
-    "alertsHint": "World Monitor را به صفحه اصلی اضافه کنید تا در این iPhone یا iPad هشدار دریافت کنید.",
+    "alertsHint": "Target World را به صفحه اصلی اضافه کنید تا در این iPhone یا iPad هشدار دریافت کنید.",
     "how": "روش نصب"
   },
   "teamDashboards": {

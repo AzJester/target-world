@@ -46,6 +46,6 @@ for (const { label, pattern, expected } of cases) {
 }
 
 test("the full dashboard title targets live-map searches, not the homepage brand title", () => {
-  assert.equal(full.title, "Live World Map: Conflicts, Flights and Ships | World Monitor");
+  assert.equal(full.title, "Live World Map: Conflicts, Flights and Ships | Target World");
   assert.ok([...full.title].length <= 60, full.title);
 });

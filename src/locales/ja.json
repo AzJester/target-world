@@ -4729,7 +4729,7 @@
     "documentTitle": "ワールドモニター — リアルタイム グローバルインテリジェンスダッシュボード",
     "metaDescription": "リアルタイム世界情報プラットフォーム。WIREDで紹介。190カ国、200万人以上が利用。紛争、市場、軍事、オープンソース・インテリジェンスを一つのビューで。",
     "offlineTitle": "オフラインです",
-    "offlineMessage": "World Monitorはリアルタイムインテリジェンスデータのためにインターネット接続が必要です。",
+    "offlineMessage": "Target Worldはリアルタイムインテリジェンスデータのためにインターネット接続が必要です。",
     "offlineRetry": "再試行"
   },
   "widgets": {
@@ -5272,9 +5272,9 @@
     "title": "アプリをインストール",
     "share": "Safariで共有（上向き矢印のある四角）をタップします。先にその他のメニューを開く必要がある場合があります。",
     "add": "ホーム画面に追加を選びます。",
-    "confirm": "追加をタップし、ホーム画面からWorld Monitorを開きます。",
+    "confirm": "追加をタップし、ホーム画面からTarget Worldを開きます。",
     "close": "閉じる",
-    "alertsHint": "このiPhoneまたはiPadで通知を受け取るには、World Monitorをホーム画面にインストールしてください。",
+    "alertsHint": "このiPhoneまたはiPadで通知を受け取るには、Target Worldをホーム画面にインストールしてください。",
     "how": "インストール方法"
   },
   "teamDashboards": {

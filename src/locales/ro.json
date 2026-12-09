@@ -831,7 +831,7 @@
         "status": "Stare",
         "duration": "Durata"
       },
-      "shellTitle": "Setări World Monitor",
+      "shellTitle": "Setări Target World",
       "shellSearchPlaceholder": "Căutați setări...",
       "shellCancel": "Anulare",
       "shellSaveClose": "Salvare & Închidere",
@@ -4786,10 +4786,10 @@
     "imageryEvidenceHere": "Dovezi din imagini satelitare aici"
   },
   "shell": {
-    "documentTitle": "World Monitor — Tabloul de Bord al Inteligenței Globale în Timp Real",
+    "documentTitle": "Target World — Tabloul de Bord al Inteligenței Globale în Timp Real",
     "metaDescription": "Platformă globală de informații în timp real. Prezentată în WIRED. Utilizată de 2M+ persoane în 190 de țări. Conflicte, piețe, domeniu militar, informații din surse deschise — toate într-o singură vedere.",
     "offlineTitle": "Sunteți Offline",
-    "offlineMessage": "World Monitor necesită o conexiune la internet pentru date de informații în timp real.",
+    "offlineMessage": "Target World necesită o conexiune la internet pentru date de informații în timp real.",
     "offlineRetry": "Încercați din nou"
   },
   "widgets": {
@@ -5332,9 +5332,9 @@
     "title": "Instalează aplicația",
     "share": "În Safari, atinge Partajare (pătratul cu o săgeată în sus). Poate fi necesar să deschizi mai întâi meniul Mai multe.",
     "add": "Alege Adăugați pe ecranul principal.",
-    "confirm": "Atinge Adăugați, apoi deschide World Monitor de pe ecranul principal.",
+    "confirm": "Atinge Adăugați, apoi deschide Target World de pe ecranul principal.",
     "close": "Închide",
-    "alertsHint": "Instalează World Monitor pe ecranul principal pentru a primi alerte pe acest iPhone sau iPad.",
+    "alertsHint": "Instalează Target World pe ecranul principal pentru a primi alerte pe acest iPhone sau iPad.",
     "how": "Cum se instalează"
   },
   "teamDashboards": {

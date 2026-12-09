@@ -834,7 +834,7 @@
         "status": "Stav",
         "duration": "Trvání"
       },
-      "shellTitle": "Nastavení World Monitor",
+      "shellTitle": "Nastavení Target World",
       "shellSearchPlaceholder": "Hledání v nastavení...",
       "shellCancel": "Zrušit",
       "shellSaveClose": "Uložit a zavřít",
@@ -4816,10 +4816,10 @@
     "imageryEvidenceHere": "Důkazy ze snímků zde"
   },
   "shell": {
-    "documentTitle": "World Monitor — Přehled reálných globálních informací",
+    "documentTitle": "Target World — Přehled reálných globálních informací",
     "metaDescription": "Platforma globální operační analýzy v reálném čase. Publikováno ve WIRED. Používáno 2M+ lidmi ve 190 zemích. Konflikty, trhy, vojenství a veřejné informace na jednom místě.",
     "offlineTitle": "Jste offline",
-    "offlineMessage": "World Monitor vyžaduje internetové připojení pro data zpravodajství v reálném čase.",
+    "offlineMessage": "Target World vyžaduje internetové připojení pro data zpravodajství v reálném čase.",
     "offlineRetry": "Zkusit znovu"
   },
   "widgets": {
@@ -5362,9 +5362,9 @@
     "title": "Nainstalovat aplikaci",
     "share": "V Safari klepněte na Sdílet (čtverec se šipkou nahoru). Možná budete muset nejprve otevřít nabídku Více.",
     "add": "Vyberte Přidat na plochu.",
-    "confirm": "Klepněte na Přidat a otevřete World Monitor z plochy.",
+    "confirm": "Klepněte na Přidat a otevřete Target World z plochy.",
     "close": "Zavřít",
-    "alertsHint": "Nainstalujte World Monitor na plochu, abyste na tomto iPhonu nebo iPadu dostávali upozornění.",
+    "alertsHint": "Nainstalujte Target World na plochu, abyste na tomto iPhonu nebo iPadu dostávali upozornění.",
     "how": "Jak nainstalovat"
   },
   "teamDashboards": {

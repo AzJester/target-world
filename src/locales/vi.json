@@ -825,7 +825,7 @@
         "status": "Trạng thái",
         "duration": "Thời lượng"
       },
-      "shellTitle": "Cài đặt World Monitor",
+      "shellTitle": "Cài đặt Target World",
       "shellSearchPlaceholder": "Tìm kiếm cài đặt...",
       "shellCancel": "Hủy",
       "shellSaveClose": "Lưu & Đóng",
@@ -4726,10 +4726,10 @@
     "imageryEvidenceHere": "Bằng chứng ảnh vệ tinh tại đây"
   },
   "shell": {
-    "documentTitle": "World Monitor — Bảng điều khiển tình báo toàn cầu theo thời gian thực",
+    "documentTitle": "Target World — Bảng điều khiển tình báo toàn cầu theo thời gian thực",
     "metaDescription": "Nền tảng tình báo toàn cầu thời gian thực. Được đăng trên WIRED. Được sử dụng bởi hơn 2 triệu người trên 190 quốc gia. Xung đột, thị trường, quân sự, tình báo nguồn mở trong một giao diện.",
     "offlineTitle": "Bạn Đang Ngoài Kết Nối",
-    "offlineMessage": "World Monitor cần kết nối internet để cập nhật dữ liệu tình báo real-time.",
+    "offlineMessage": "Target World cần kết nối internet để cập nhật dữ liệu tình báo real-time.",
     "offlineRetry": "Thử Lại"
   },
   "widgets": {
@@ -5272,9 +5272,9 @@
     "title": "Cài đặt ứng dụng",
     "share": "Trong Safari, chạm vào Chia sẻ (hình vuông có mũi tên hướng lên). Bạn có thể cần mở menu Thêm trước.",
     "add": "Chọn Thêm vào Màn hình chính.",
-    "confirm": "Chạm vào Thêm, rồi mở World Monitor từ Màn hình chính.",
+    "confirm": "Chạm vào Thêm, rồi mở Target World từ Màn hình chính.",
     "close": "Đóng",
-    "alertsHint": "Cài đặt World Monitor vào Màn hình chính để nhận cảnh báo trên iPhone hoặc iPad này.",
+    "alertsHint": "Cài đặt Target World vào Màn hình chính để nhận cảnh báo trên iPhone hoặc iPad này.",
     "how": "Cách cài đặt"
   },
   "teamDashboards": {

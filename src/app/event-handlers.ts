@@ -184,6 +184,7 @@ import {
 import { stageVariantSelection } from '@/services/variant-panel-ownership';
 import { isMapUrlCentreClaimed, publishedMapCentre } from '@/app/orbital-map-focus';
 import { transferSourceGateOwnershipToUser as releaseSourceGateOwnership, stringSetsEqual } from '@/services/source-cap';
+import { SITE_NAME } from '@/config/brand';
 
 /** Bound on each wait before the About-you card abstains for this load. */
 const ABOUT_YOU_WAIT_MS = 8_000;
@@ -2257,7 +2258,7 @@ export class EventHandlerManager implements AppModule {
 
     const preview = document.createElement('iframe');
     preview.className = 'embed-preview-frame';
-    preview.title = 'World Monitor live map preview';
+    preview.title = `${SITE_NAME} live map preview`;
     preview.loading = 'lazy';
     preview.referrerPolicy = 'strict-origin-when-cross-origin';
     preview.src = embedUrl;

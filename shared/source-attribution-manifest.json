@@ -6750,6 +6750,9 @@
           "path": "src/app/desktop-updater.ts"
         },
         {
+          "path": "src/config/brand.ts"
+        },
+        {
           "path": "src/services/analytics.ts"
         },
         {

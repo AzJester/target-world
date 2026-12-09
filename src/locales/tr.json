@@ -828,7 +828,7 @@
         "status": "Durum",
         "duration": "Süre"
       },
-      "shellTitle": "World Monitor Ayarları",
+      "shellTitle": "Target World Ayarları",
       "shellSearchPlaceholder": "Ayarları ara...",
       "shellCancel": "İptal",
       "shellSaveClose": "Kaydet ve Kapat",
@@ -4756,10 +4756,10 @@
     "imageryEvidenceHere": "Buradaki uydu görüntü kanıtı"
   },
   "shell": {
-    "documentTitle": "World Monitor — Gerçek Zamanlı Küresel İstihbarat Paneli",
+    "documentTitle": "Target World — Gerçek Zamanlı Küresel İstihbarat Paneli",
     "metaDescription": "Gerçek zamanlı küresel istihbarat platformu. WIRED'da yer aldı. 190 ülkede 2 milyon+ kişi tarafından kullanılıyor. Çatışmalar, piyasalar, askeri, açık kaynak istihbaratı tek görünümde.",
     "offlineTitle": "Çevrimdışısınız",
-    "offlineMessage": "World Monitor, gerçek zamanlı istihbarat verileri için internet bağlantısı gerektirir.",
+    "offlineMessage": "Target World, gerçek zamanlı istihbarat verileri için internet bağlantısı gerektirir.",
     "offlineRetry": "Yeniden Dene"
   },
   "widgets": {
@@ -5302,9 +5302,9 @@
     "title": "Uygulamayı yükle",
     "share": "Safari'de Paylaş'a (yukarı oklu kare) dokunun. Önce Daha Fazla menüsünü açmanız gerekebilir.",
     "add": "Ana Ekrana Ekle'yi seçin.",
-    "confirm": "Ekle'ye dokunun, ardından World Monitor'ı ana ekranınızdan açın.",
+    "confirm": "Ekle'ye dokunun, ardından Target World'ı ana ekranınızdan açın.",
     "close": "Kapat",
-    "alertsHint": "Bu iPhone veya iPad'de uyarı almak için World Monitor'ı ana ekranınıza yükleyin.",
+    "alertsHint": "Bu iPhone veya iPad'de uyarı almak için Target World'ı ana ekranınıza yükleyin.",
     "how": "Nasıl yüklenir"
   },
   "teamDashboards": {

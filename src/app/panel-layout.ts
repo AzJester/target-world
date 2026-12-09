@@ -308,6 +308,7 @@ const STORAGE_ATLAS_PANEL_KEY = 'storage-facility-map';
 const SUPPLY_CHAIN_PANEL_KEY = 'supply-chain';
 import { captureQueuedOpenRequest, isQueuedOpenStale, type QueuedOpenRequest } from '@/utils/queued-open';
 import { noteInvestigationOpenRequested, setActiveInvestigationSnapshot } from '@/services/investigation-state';
+import { SITE_NAME, SOURCE_URL, UPSTREAM_NAME, UPSTREAM_URL } from '@/config/brand';
 const INVESTIGATION_WAR_ROOM_PANEL_KEY = 'investigation-war-room';
 
 
@@ -1873,7 +1874,7 @@ export class PanelLayoutManager implements AppModule {
               <span class="variant-label">Good News</span>
             </a>`;
       })()}</div>
-          <span class="logo">MONITOR</span><span class="logo-mobile">World Monitor</span><span class="version">v${__APP_VERSION__}</span>${BETA_MODE ? '<span class="beta-badge">BETA</span>' : ''}
+          <span class="logo">${SITE_NAME.toUpperCase()}</span><span class="logo-mobile">${SITE_NAME}</span><span class="version">v${__APP_VERSION__}</span>${BETA_MODE ? '<span class="beta-badge">BETA</span>' : ''}
           <a href="https://x.com/eliehabib" target="_blank" rel="noopener" class="credit-link">
             <svg class="x-logo" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             <span class="credit-text">@eliehabib</span>
@@ -1923,7 +1924,7 @@ export class PanelLayoutManager implements AppModule {
       <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
       <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
         <div class="mobile-menu-header">
-          <span class="mobile-menu-title">WORLD MONITOR</span>
+          <span class="mobile-menu-title">${SITE_NAME.toUpperCase()}</span>
           <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -2058,11 +2059,11 @@ export class PanelLayoutManager implements AppModule {
           <span class="mobile-tab-icon" aria-hidden="true">•••</span><span>More</span>
         </button>
       </nav>
-      <footer class="site-footer" aria-label="World Monitor status">
+      <footer class="site-footer" aria-label="${SITE_NAME} status">
         <span class="site-footer-meta">
           <span class="site-footer-version">v${__APP_VERSION__}</span>
-          <span class="site-footer-copy">&copy; ${new Date().getFullYear()} World Monitor</span>
-          ${this.ctx.isDesktopApp ? '' : `<span id="footerDownloadMount"></span>`}
+          <span class="site-footer-copy">${SITE_NAME}, based on <a href="${UPSTREAM_URL}" target="_blank" rel="noopener">${UPSTREAM_NAME}</a> (AGPL-3.0)</span>
+          <a class="site-footer-download-link" href="${SOURCE_URL}" target="_blank" rel="noopener">Source code</a>
         </span>
       </footer>
     `, "legacy direct innerHTML migration"));

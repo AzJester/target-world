@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Server error — World Monitor</title>
+  <title>Server error — Target World</title>
   <style>
     :root { color-scheme: dark; --bg: #050807; --panel: #0c1210; --text: #eef8f0; --muted: #a8b8ad; --line: #1b2b22; --accent: #4ade80; }
     * { box-sizing: border-box; }
@@ -38,11 +38,10 @@
 <body>
   <header>
     <nav aria-label="Primary">
-      <a class="home" href="/">World Monitor</a>
+      <a class="home" href="/">Target World</a>
       <a href="/dashboard">Dashboard</a>
       <a href="/countries/">Countries</a>
       <a href="/crises/">Crises</a>
-      <a href="https://www.worldmonitor.app/docs/documentation">Docs</a>
     </nav>
   </header>
   <main>
@@ -51,7 +50,7 @@
     <p class="lede">The server hit an unexpected error while handling this request. It’s usually temporary — trying again in a moment often works.</p>
     <div class="actions">
       <a class="cta" href="/dashboard">Open the live dashboard <span aria-hidden="true">→</span></a>
-      <a class="secondary" href="https://www.worldmonitor.app/">World Monitor homepage</a>
+      <a class="secondary" href="https://github.com/AzJester/target-world">Source code</a>
     </div>
     <h2>What you can do</h2>
     <div class="grid">
@@ -60,17 +59,17 @@
       <span>Most server errors clear on their own within a minute.</span>
     </div>
     <div class="card">
-      <strong>Self-hosting World Monitor?</strong>
+      <strong>Running this instance?</strong>
       <span>Check the container logs — the API sidecar may be down or restarting.</span>
     </div>
     <div class="card">
       <strong>Still failing?</strong>
-      <span><a href="https://status.worldmonitor.app">Check system status</a> for known incidents.</span>
+      <span>Upstream data providers can be down. The dashboard recovers when they return.</span>
     </div>
     </div>
   </main>
   <footer>
-    <p>Keeps happening? <a href="https://www.worldmonitor.app/docs/support">Tell us what broke</a> so we can fix it.</p>
+    <p>Keeps happening? <a href="https://github.com/AzJester/target-world/issues">Open an issue</a> with what broke.</p>
   </footer>
 </body>
 </html>

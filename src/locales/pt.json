@@ -419,7 +419,7 @@
           "description": "Pro funciona aqui após você entrar pela janela principal. Nenhuma chave necessária."
         }
       },
-      "shellTitle": "Configurações do World Monitor",
+      "shellTitle": "Configurações do Target World",
       "shellSearchPlaceholder": "Pesquisar configurações...",
       "shellCancel": "Cancelar",
       "shellSaveClose": "Salvar e Fechar",
@@ -4786,10 +4786,10 @@
     "imageryEvidenceHere": "Evidência de imagens de satélite aqui"
   },
   "shell": {
-    "documentTitle": "World Monitor — Painel de Inteligência Global em Tempo Real",
+    "documentTitle": "Target World — Painel de Inteligência Global em Tempo Real",
     "metaDescription": "Plataforma global de inteligência em tempo real. Destaque em WIRED. Usada por 2M+ pessoas em 190 países. Conflitos, mercados, militares, inteligência de código aberto em uma única visão.",
     "offlineTitle": "Você está offline",
-    "offlineMessage": "World Monitor requer uma conexão com a internet para dados de inteligência em tempo real.",
+    "offlineMessage": "Target World requer uma conexão com a internet para dados de inteligência em tempo real.",
     "offlineRetry": "Tentar novamente"
   },
   "widgets": {
@@ -5332,9 +5332,9 @@
     "title": "Instalar aplicativo",
     "share": "No Safari, toque em Compartilhar (o quadrado com uma seta para cima). Talvez seja necessário abrir primeiro o menu Mais.",
     "add": "Escolha Adicionar à Tela de Início.",
-    "confirm": "Toque em Adicionar e abra o World Monitor pela Tela de Início.",
+    "confirm": "Toque em Adicionar e abra o Target World pela Tela de Início.",
     "close": "Fechar",
-    "alertsHint": "Instale o World Monitor na Tela de Início para receber alertas neste iPhone ou iPad.",
+    "alertsHint": "Instale o Target World na Tela de Início para receber alertas neste iPhone ou iPad.",
     "how": "Como instalar"
   },
   "teamDashboards": {

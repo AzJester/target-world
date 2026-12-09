@@ -825,7 +825,7 @@
         "status": "状态",
         "duration": "耗时"
       },
-      "shellTitle": "World Monitor 设置",
+      "shellTitle": "Target World 设置",
       "shellSearchPlaceholder": "搜索设置...",
       "shellCancel": "取消",
       "shellSaveClose": "保存并关闭",
@@ -4726,10 +4726,10 @@
     "imageryEvidenceHere": "此处的影像证据"
   },
   "shell": {
-    "documentTitle": "World Monitor — 实时全球情报仪表板",
+    "documentTitle": "Target World — 实时全球情报仪表板",
     "metaDescription": "使用 World Monitor 实时仪表盘浏览全球态势，结合交互式地图与数据面板查看新闻、地缘政治、军事、金融、能源和基础设施信息。按所选产品视图探索相关图层、地区与事件，比较数据来源、观测时间和可用信号，跟踪变化并打开详情核查背景，为日常监测与研究提供可追溯的信息入口，同时关注来源覆盖及更新状态。",
     "offlineTitle": "您已离线",
-    "offlineMessage": "World Monitor 需要互联网连接来获取实时情报数据。",
+    "offlineMessage": "Target World 需要互联网连接来获取实时情报数据。",
     "offlineRetry": "重试"
   },
   "widgets": {
@@ -5272,9 +5272,9 @@
     "title": "安装应用",
     "share": "在 Safari 中轻点分享（带向上箭头的方框）。你可能需要先打开更多菜单。",
     "add": "选择添加到主屏幕。",
-    "confirm": "轻点添加，然后从主屏幕打开 World Monitor。",
+    "confirm": "轻点添加，然后从主屏幕打开 Target World。",
     "close": "关闭",
-    "alertsHint": "将 World Monitor 安装到主屏幕，以便在此 iPhone 或 iPad 上接收提醒。",
+    "alertsHint": "将 Target World 安装到主屏幕，以便在此 iPhone 或 iPad 上接收提醒。",
     "how": "如何安装"
   },
   "teamDashboards": {

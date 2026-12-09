@@ -418,7 +418,7 @@
           "description": "Pro werkt hier zodra je je aanmeldt vanuit het hoofdvenster. Geen sleutel nodig."
         }
       },
-      "shellTitle": "World Monitor-instellingen",
+      "shellTitle": "Target World-instellingen",
       "shellSearchPlaceholder": "Instellingen doorzoeken...",
       "shellCancel": "Annuleren",
       "shellSaveClose": "Opslaan & Sluiten",
@@ -4756,10 +4756,10 @@
     "imageryEvidenceHere": "Bewijsmateriaal uit satellieten hier"
   },
   "shell": {
-    "documentTitle": "World Monitor — Realtime wereldwijd inlichtingendashboard",
+    "documentTitle": "Target World — Realtime wereldwijd inlichtingendashboard",
     "metaDescription": "Real-time wereldwijd intelligentieplatform. Gepubliceerd in WIRED. Gebruikt door meer dan 2 miljoen mensen in 190 landen. Conflicten, markten, militair, open-source intelligence in één overzicht.",
     "offlineTitle": "Je bent offline",
-    "offlineMessage": "World Monitor heeft een internetverbinding nodig voor real-time inlichtingengegevens.",
+    "offlineMessage": "Target World heeft een internetverbinding nodig voor real-time inlichtingengegevens.",
     "offlineRetry": "Opnieuw proberen"
   },
   "widgets": {
@@ -5302,9 +5302,9 @@
     "title": "App installeren",
     "share": "Tik in Safari op Delen (het vierkant met een pijl omhoog). Mogelijk moet je eerst het menu Meer openen.",
     "add": "Kies Zet op beginscherm.",
-    "confirm": "Tik op Voeg toe en open World Monitor vanaf je beginscherm.",
+    "confirm": "Tik op Voeg toe en open Target World vanaf je beginscherm.",
     "close": "Sluiten",
-    "alertsHint": "Installeer World Monitor op je beginscherm om meldingen te ontvangen op deze iPhone of iPad.",
+    "alertsHint": "Installeer Target World op je beginscherm om meldingen te ontvangen op deze iPhone of iPad.",
     "how": "Installatie-instructies"
   },
   "teamDashboards": {

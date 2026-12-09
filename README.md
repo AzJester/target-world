@@ -1,5 +1,7 @@
 # World Monitor
 
+> **This repository is Target World**, an independent fork of World Monitor v2.11.11 built for self-hosting, modified from 2026-12-09 on. [TARGET_WORLD.md](TARGET_WORLD.md) says what it changes and how to run it. The rest of this file is upstream's README, unchanged.
+
 [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md) | [Русский](README.ru.md)
 
 **Real-time global intelligence dashboard** — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface.

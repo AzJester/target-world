@@ -10,6 +10,7 @@ import {
   registerPwaInstalledTracker,
   subscribeInstallListeners,
 } from './pwa-install-init';
+import { SITE_NAME } from '@/config/brand';
 
 registerPwaInstalledTracker(() => track('pwa-installed'));
 
@@ -40,7 +41,7 @@ export function openIosInstallSheet(): void {
   const heading = document.createElement('div');
   const brand = document.createElement('div');
   brand.className = 'pwa-install-brand';
-  brand.textContent = 'World Monitor';
+  brand.textContent = SITE_NAME;
   const title = document.createElement('h2');
   title.id = 'pwa-install-title';
   title.textContent = t('pwaInstall.title');

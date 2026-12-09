@@ -1,9 +1,9 @@
 {
   "shell": {
-    "documentTitle": "World Monitor — Dashibodi ya Ujasusi ya Ulimwenguni ya Wakati Halisi",
+    "documentTitle": "Target World — Dashibodi ya Ujasusi ya Ulimwenguni ya Wakati Halisi",
     "metaDescription": "Jukwaa la hekima halisi duniani kote. Linajulikana katika WIRED. Linalotumiwa na watu 2M+ katika nchi 190. Mizozo, soko, kijeshi, ujumbe halisi unaotoka kwa wenyeji katika mandhari moja.",
     "offlineTitle": "Uko Nje ya Mtandao",
-    "offlineMessage": "World Monitor inahitaji muunganisho wa intaneti kwa data ya wakati halisi ya kijasusi.",
+    "offlineMessage": "Target World inahitaji muunganisho wa intaneti kwa data ya wakati halisi ya kijasusi.",
     "offlineRetry": "Jaribu tena"
   },
   "widgets": {
@@ -5302,9 +5302,9 @@
     "title": "Sakinisha programu",
     "share": "Katika Safari, gusa Shiriki (mraba wenye mshale unaoelekea juu). Huenda ukahitaji kufungua menyu ya Zaidi kwanza.",
     "add": "Chagua Ongeza kwenye Skrini ya Mwanzo.",
-    "confirm": "Gusa Ongeza, kisha ufungue World Monitor kutoka kwenye Skrini ya Mwanzo.",
+    "confirm": "Gusa Ongeza, kisha ufungue Target World kutoka kwenye Skrini ya Mwanzo.",
     "close": "Funga",
-    "alertsHint": "Sakinisha World Monitor kwenye Skrini ya Mwanzo ili kupata arifa kwenye iPhone au iPad hii.",
+    "alertsHint": "Sakinisha Target World kwenye Skrini ya Mwanzo ili kupata arifa kwenye iPhone au iPad hii.",
     "how": "Jinsi ya kusakinisha"
   },
   "teamDashboards": {

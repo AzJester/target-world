@@ -843,7 +843,7 @@
           "description": "Pro działa tutaj po zalogowaniu się z głównego okna. Klucz nie jest potrzebny."
         }
       },
-      "shellTitle": "Ustawienia World Monitor",
+      "shellTitle": "Ustawienia Target World",
       "shellSearchPlaceholder": "Przeszukaj ustawienia…",
       "shellCancel": "Anuluj",
       "shellSaveClose": "Zapisz i zamknij",
@@ -4816,10 +4816,10 @@
     "imageryEvidenceHere": "Dowody ze zdjęć satelitarnych tutaj"
   },
   "shell": {
-    "documentTitle": "World Monitor — Tablica bieżącej analizy globalnej",
+    "documentTitle": "Target World — Tablica bieżącej analizy globalnej",
     "metaDescription": "Platforma inteligencji w czasie rzeczywistym. Polecana przez WIRED. Używana przez 2M+ osób w 190 krajach. Konflikty, rynki, wojskowość, wywiad open-source w jednym widoku.",
     "offlineTitle": "Jesteś offline",
-    "offlineMessage": "World Monitor wymaga połączenia internetowego do otrzymywania danych wywiadowczych w czasie rzeczywistym.",
+    "offlineMessage": "Target World wymaga połączenia internetowego do otrzymywania danych wywiadowczych w czasie rzeczywistym.",
     "offlineRetry": "Ponów próbę"
   },
   "widgets": {
@@ -5362,9 +5362,9 @@
     "title": "Zainstaluj aplikację",
     "share": "W Safari stuknij Udostępnij (kwadrat ze strzałką w górę). Może być konieczne wcześniejsze otwarcie menu Więcej.",
     "add": "Wybierz Do ekranu początkowego.",
-    "confirm": "Stuknij Dodaj, a następnie otwórz World Monitor z ekranu początkowego.",
+    "confirm": "Stuknij Dodaj, a następnie otwórz Target World z ekranu początkowego.",
     "close": "Zamknij",
-    "alertsHint": "Zainstaluj World Monitor na ekranie początkowym, aby otrzymywać alerty na tym iPhonie lub iPadzie.",
+    "alertsHint": "Zainstaluj Target World na ekranie początkowym, aby otrzymywać alerty na tym iPhonie lub iPadzie.",
     "how": "Jak zainstalować"
   },
   "teamDashboards": {

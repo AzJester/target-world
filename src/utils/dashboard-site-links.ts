@@ -10,6 +10,7 @@ import {
   DASHBOARD_EXTERNAL_SITE_LINKS,
   DASHBOARD_REFERENCE_LINKS,
 } from '../config/dashboard-reference-links';
+import { SITE_NAME } from '@/config/brand';
 
 export function dashboardSiteLinksHtml(origin: string): string {
   const base = origin.replace(/\/$/, '');
@@ -23,7 +24,7 @@ export function dashboardSiteLinksHtml(origin: string): string {
     `<a class="dashboard-site-links-item" href="${escapeHtml(href)}"`
     + ` target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
   )).join('');
-  return `<nav aria-label="World Monitor site" class="dashboard-site-links-row">`
+  return `<nav aria-label="${SITE_NAME} site" class="dashboard-site-links-row">`
     + `${reference}${pricing}${external}</nav>`;
 }
 

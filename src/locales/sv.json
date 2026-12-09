@@ -418,7 +418,7 @@
           "description": "Pro fungerar här när du loggar in från huvudfönstret. Ingen nyckel behövs."
         }
       },
-      "shellTitle": "World Monitor-inställningar",
+      "shellTitle": "Target World-inställningar",
       "shellSearchPlaceholder": "Sök inställningar...",
       "shellCancel": "Avbryt",
       "shellSaveClose": "Spara & Stäng",
@@ -4756,10 +4756,10 @@
     "imageryEvidenceHere": "Bildbevis här"
   },
   "shell": {
-    "documentTitle": "World Monitor — Realtidsinstrumentpanel för global underrättelse",
+    "documentTitle": "Target World — Realtidsinstrumentpanel för global underrättelse",
     "metaDescription": "Realtidsplattform för global underrättelseanalys. Presenterad i WIRED. Används av 2M+ människor i 190 länder. Konflikter, marknader, militär och öppen källkodsunderrättelser i en vy.",
     "offlineTitle": "Du är offline",
-    "offlineMessage": "World Monitor kräver en internetanslutning för realtidsunderrättelsedata.",
+    "offlineMessage": "Target World kräver en internetanslutning för realtidsunderrättelsedata.",
     "offlineRetry": "Försök igen"
   },
   "widgets": {
@@ -5302,9 +5302,9 @@
     "title": "Installera app",
     "share": "Tryck på Dela i Safari (fyrkanten med en uppåtpil). Du kan behöva öppna menyn Mer först.",
     "add": "Välj Lägg till på hemskärmen.",
-    "confirm": "Tryck på Lägg till och öppna World Monitor från hemskärmen.",
+    "confirm": "Tryck på Lägg till och öppna Target World från hemskärmen.",
     "close": "Stäng",
-    "alertsHint": "Installera World Monitor på hemskärmen för att få aviseringar på denna iPhone eller iPad.",
+    "alertsHint": "Installera Target World på hemskärmen för att få aviseringar på denna iPhone eller iPad.",
     "how": "Så installerar du"
   },
   "teamDashboards": {

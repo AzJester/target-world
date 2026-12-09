@@ -5975,13 +5975,13 @@ describe('section-scoped llms.txt files', () => {
 describe('skeleton brand text extraction (#5541)', () => {
   const indexHtml = readFileSync(resolve(__dirname, '../index.html'), 'utf-8');
 
-  it('.skeleton-brand raw textContent does not contain "WWorld"', () => {
+  it('.skeleton-brand raw textContent does not contain "TTarget"', () => {
     const match = indexHtml.match(/<div class="skeleton-brand">([\s\S]*?)<\/div>/);
     assert.ok(match, 'index.html must contain .skeleton-brand element');
     // Simulate raw textContent: strip all HTML tags
     const rawText = match[1].replace(/<[^>]+>/g, '');
-    assert.doesNotMatch(rawText, /WWorld/, 'skeleton-brand raw text must not concatenate as "WWorld Monitor"');
-    assert.match(rawText, /World Monitor/, 'skeleton-brand raw text must contain "World Monitor"');
+    assert.doesNotMatch(rawText, /TTarget/, 'skeleton-brand raw text must not concatenate as "TTarget World"');
+    assert.match(rawText, /Target World/, 'skeleton-brand raw text must contain "Target World"');
   });
 
   it('.skeleton-brand-mark is aria-hidden and has no text content', () => {
@@ -5992,8 +5992,8 @@ describe('skeleton brand text extraction (#5541)', () => {
     assert.equal(markText, '', 'skeleton-brand-mark must have no text content (use CSS ::after instead)');
   });
 
-  it('.skeleton-brand-mark renders "W" via CSS content pseudo-element', () => {
-    assert.match(indexHtml, /\.skeleton-brand-mark::after\s*\{\s*content:\s*"W"\s*\}/, 'skeleton-brand-mark must render W via CSS ::after content');
+  it('.skeleton-brand-mark renders "T" via CSS content pseudo-element', () => {
+    assert.match(indexHtml, /\.skeleton-brand-mark::after\s*\{\s*content:\s*"T"\s*\}/, 'skeleton-brand-mark must render T via CSS ::after content');
   });
 });
 

@@ -22,10 +22,10 @@
     "unlock365": "Unlock 365 days with an API plan"
   },
   "shell": {
-    "documentTitle": "World Monitor — Real-Time Global Intelligence Dashboard",
+    "documentTitle": "Target World — Real-Time Global Intelligence Dashboard",
     "metaDescription": "Real-time global intelligence platform. Featured in WIRED. Used by 2M+ people across 190 countries. Conflicts, markets, military, open-source intelligence in one view.",
     "offlineTitle": "You're Offline",
-    "offlineMessage": "World Monitor requires an internet connection for real-time intelligence data.",
+    "offlineMessage": "Target World requires an internet connection for real-time intelligence data.",
     "offlineRetry": "Retry"
   },
   "widgets": {
@@ -908,7 +908,7 @@
       }
     },
     "settingsWindow": {
-      "shellTitle": "World Monitor Settings",
+      "shellTitle": "Target World Settings",
       "shellSearchPlaceholder": "Search settings...",
       "shellCancel": "Cancel",
       "shellSaveClose": "Save & Close",
@@ -5823,9 +5823,9 @@
     "title": "Install app",
     "share": "In Safari, tap Share (the square with an upward arrow). You may need to open the More menu first.",
     "add": "Choose Add to Home Screen.",
-    "confirm": "Tap Add, then open World Monitor from your Home Screen.",
+    "confirm": "Tap Add, then open Target World from your Home Screen.",
     "close": "Close",
-    "alertsHint": "Install World Monitor to your Home Screen to get alerts on this iPhone or iPad.",
+    "alertsHint": "Install Target World to your Home Screen to get alerts on this iPhone or iPad.",
     "how": "How to install"
   },
   "settings": {
