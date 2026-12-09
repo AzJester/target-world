@@ -75,9 +75,12 @@ RUN node docker/build-handlers.mjs
 # Declared here so changing one does not invalidate the npm ci layer, and
 # before build:pro because VITE_ANALYTICS_ENABLED also strips the Umami tag
 # from the /pro pages. See SELF_HOSTING.md "Privacy switches".
-ARG VITE_ANALYTICS_ENABLED=true
+# This image is never the hosted site, where alone the Umami tracker runs, so
+# it does not load the tracker, and it serves its own copy of the boundary
+# overrides: loading the dashboard then asks nothing of the hosted site.
+ARG VITE_ANALYTICS_ENABLED=false
 ARG VITE_LIVE_MEDIA_PANELS_ENABLED=true
-ARG VITE_COUNTRY_OVERRIDES_URL
+ARG VITE_COUNTRY_OVERRIDES_URL=/data/country-boundary-overrides.geojson
 ARG VITE_PMTILES_URL
 ARG VITE_SELFHOST_PLAN
 RUN npm run build:pro

@@ -442,30 +442,30 @@ curl -s -X POST "$UPSTASH_REDIS_REST_URL/pipeline" \
 
 ## Privacy switches
 
-By default the dashboard loads some resources from other origins in the
-visitor's browser: the Umami analytics script from `abacus.worldmonitor.app`,
-YouTube and HLS news streams in the Live News and Live Webcams panels, and
-country boundary overrides from `maps.worldmonitor.app`. An install on a Tor
-onion address or an isolated network can turn these off. They are Vite build
+The dashboard can load some resources from other origins in the visitor's
+browser: the Umami analytics script from `abacus.worldmonitor.app`, YouTube
+and HLS news streams in the Live News and Live Webcams panels, and country
+boundary overrides from `maps.worldmonitor.app`. This fork's image and Compose
+file build with the first and the last turned off, so loading the dashboard
+makes a visitor's browser contact no `worldmonitor.app` host. An install on a Tor onion address or an
+isolated network can turn the streams off as well. They are Vite build
 settings, so they apply only to an image you build yourself; the published
 images keep the defaults.
 
 | Variable | Default | Effect |
 |---|---|---|
-| `VITE_ANALYTICS_ENABLED` | `true` | `false` never loads the Umami script, and the build removes its tag from the static pages (`/pro`, `/agent` and the generated pages under `public/`). |
+| `VITE_ANALYTICS_ENABLED` | `false` | `false` never loads the Umami script, and the build removes its tag from the static pages (`/pro`, `/agent` and the generated pages under `public/`). |
 | `VITE_LIVE_MEDIA_PANELS_ENABLED` | `true` | `false` ships Live News and Live Webcams turned off. A visitor can still turn them on in Settings, and a browser that already saved its panel layout keeps it. |
-| `VITE_COUNTRY_OVERRIDES_URL` | `https://maps.worldmonitor.app/country-boundary-overrides.geojson` | `/data/country-boundary-overrides.geojson` serves the copy bundled in the image from your own origin. |
+| `VITE_COUNTRY_OVERRIDES_URL` | `/data/country-boundary-overrides.geojson` | The default serves the copy bundled in the image from your own origin. An empty value loads `https://maps.worldmonitor.app/country-boundary-overrides.geojson`. |
 | `VITE_PMTILES_URL` | unset (OpenFreeMap tiles) | URL of your own PMTiles basemap. |
 
 Put them in `.env` and build: `docker compose up -d --build`. Compose passes
 them to the `Dockerfile` as build arguments. With plain Docker, pass each one
 with `--build-arg`, for example
-`docker build --build-arg VITE_ANALYTICS_ENABLED=false .`.
+`docker build --build-arg VITE_LIVE_MEDIA_PANELS_ENABLED=false .`.
 
 ```bash
-VITE_ANALYTICS_ENABLED=false
 VITE_LIVE_MEDIA_PANELS_ENABLED=false
-VITE_COUNTRY_OVERRIDES_URL=/data/country-boundary-overrides.geojson
 ```
 
 The basemap still uses third-party origins. Without `VITE_PMTILES_URL` it loads

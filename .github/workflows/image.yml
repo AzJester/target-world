@@ -53,6 +53,8 @@ jobs:
           set -x
           test "$(docker exec open id -u)" = 1000
           curl -fsS http://127.0.0.1:8080/ | grep -q '<title>[^<]*Target World</title>'
+          # Nothing on the page makes a browser contact the hosted site.
+          test "$(curl -fsS http://127.0.0.1:8080/ | grep -c -E '<(link|script|img|iframe)[^>]*(href|src)="https://([a-z0-9-]+\.)*worldmonitor\.app')" = 0
           test "$(code "http://127.0.0.1:8080${PLAN_ROUTE}")" = 200
           test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:8080/pro)" = "302 http://127.0.0.1:8080/"
 
