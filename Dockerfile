@@ -200,7 +200,9 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean -
 FROM final AS single
 
 USER root
-RUN apk add --no-cache redis && \
+# curl: the relay and the seeders shell out to it (Dockerfile.relay installs it
+# for the same reason).
+RUN apk add --no-cache redis curl && \
     mkdir -p /data /opt/wm /opt/redis-rest && \
     chown -R node:node /data /tmp/nginx-client-body /tmp/nginx-proxy /tmp/nginx-fastcgi \
              /tmp/nginx-uwsgi /tmp/nginx-scgi /var/log/supervisor /var/lib/nginx /var/log/nginx

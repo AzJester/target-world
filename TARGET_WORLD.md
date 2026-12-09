@@ -25,6 +25,14 @@ docker run -p 8080:8080 -e SITE_PASSWORD='choose-a-password' target-world
 
 Open `http://localhost:8080`. The map and panels fill in over the first half hour as the seeders finish their first pass.
 
+Each push to `main` also publishes the built image, so a host can run it without building:
+
+```bash
+docker run -p 8080:8080 -e SITE_PASSWORD='choose-a-password' ghcr.io/azjester/target-world:latest
+```
+
+If the pull asks you to sign in, the package is still private: set its visibility to public under the repository's Packages on GitHub.
+
 The compose install from [SELF_HOSTING.md](SELF_HOSTING.md) also works and gets the same plan. Build it locally, because the image name in `docker-compose.yml` is upstream's published image, which has no plan set:
 
 ```bash

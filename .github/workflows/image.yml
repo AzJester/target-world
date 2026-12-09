@@ -45,24 +45,18 @@ jobs:
       - name: Start with no settings
         run: |
           docker run -d --name open -p 8080:8080 "$IMAGE"
-          for i in $(seq 1 90); do
-            curl -fsS -o /dev/null http://127.0.0.1:8080/api/sidecar-health && exit 0
-            sleep 2
-          done
-          echo "the container did not become healthy" >&2
-          exit 1
+          sh docker/single/wait-ready.sh open
 
       - name: Check the open site
         run: |
           code() { curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$@"; }
           set -x
           test "$(docker exec open id -u)" = 1000
-          test "$(docker logs open 2>&1 | grep -c 'entered RUNNING state')" -ge 6
           curl -fsS http://127.0.0.1:8080/ | grep -q '<title>[^<]*Target World</title>'
           test "$(code "http://127.0.0.1:8080${PLAN_ROUTE}")" = 200
           test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:8080/pro)" = "302 http://127.0.0.1:8080/"
 
-      - name: Report what the seeders wrote in two minutes
+      - name: Let the seeders run for two minutes
         run: |
           sleep 120
           docker exec open sh -c '
@@ -70,6 +64,12 @@ jobs:
             echo "redis keys: $(redis-cli --no-auth-warning -a "$REDIS_PASSWORD" dbsize)"
           ' || true
           docker logs open 2>&1 | grep -c '=== Done' | sed 's/^/seeders finished: /' || true
+          # The relay and the seeders shell out to programs. One the image lacks
+          # shows up in the log as a failed spawn.
+          if docker logs open 2>&1 | grep -E 'spawn(Sync)? [^ ]+ ENOENT'; then
+            echo "a process could not find a program it runs" >&2
+            exit 1
+          fi
           docker rm -f open
 
       - name: Check the site with sign-in
@@ -78,10 +78,7 @@ jobs:
         run: |
           code() { curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$@"; }
           docker run -d --name gated -p 8080:8080 -e SITE_PASSWORD="$GATE" "$IMAGE"
-          for i in $(seq 1 90); do
-            curl -fsS -o /dev/null http://127.0.0.1:8080/api/sidecar-health && break
-            sleep 2
-          done
+          sh docker/single/wait-ready.sh gated
           set -x
           test "$(code http://127.0.0.1:8080/)" = 401
           test "$(code -u "admin:$GATE" http://127.0.0.1:8080/)" = 200
